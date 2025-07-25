@@ -1,16 +1,46 @@
 import { Button } from './ui/button';
 
+type ButtonStyle = 'primary' | 'main' | 'secondary';
+
 interface GitHubButtonProps {
   className?: string;
+  style?: ButtonStyle;
 }
 
-export function GitHubButton({ className = "" }: GitHubButtonProps) {
+const getButtonStyleClasses = (style: ButtonStyle) => {
+  switch (style) {
+    case 'primary':
+      return {
+        variant: 'blue' as const,
+        className: ''
+      };
+    case 'main':
+      return {
+        variant: 'outline' as const,
+        className: 'bg-black text-white border-black hover:bg-gray-800 hover:text-white dark:bg-white dark:text-black dark:border-white dark:hover:bg-gray-100'
+      };
+    case 'secondary':
+      return {
+        variant: 'outline' as const,
+        className: 'dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white'
+      };
+    default:
+      return {
+        variant: 'outline' as const,
+        className: ''
+      };
+  }
+};
+
+export function GitHubButton({ className = "", style = 'secondary' }: GitHubButtonProps) {
+  const buttonStyle = getButtonStyleClasses(style);
+  
   return (
     <Button
-      variant="outline"
+      variant={buttonStyle.variant}
       size="sm"
       asChild
-      className={`h-10 px-3 bg-black text-white border-black hover:bg-gray-800 hover:text-white dark:bg-white dark:text-black dark:border-white dark:hover:bg-gray-100 ${className}`}
+      className={`h-10 px-3 ${buttonStyle.className} ${className}`}
     >
       <a 
         href="https://github.com/PipedreamHQ/mcp" 
